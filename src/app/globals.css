@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 20, 20, 20;
+  --background-start-rgb: 255, 250, 245;
+  --background-end-rgb: 245, 235, 220;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--background-start-rgb)),
+    rgb(var(--background-end-rgb))
+  );
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-fredoka), system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .shadow-pixar {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15),
+                0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .shadow-pixar-hover {
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.2),
+                0 6px 18px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #E63946 0%, #457B9D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pixar-card {
+  border-radius: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pixar-card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.scene-bg {
+  background: linear-gradient(180deg,
+    #87CEEB 0%,
+    #B0E0E6 40%,
+    #FFE4B5 70%,
+    #DEB887 100%
+  );
+}
+
+@keyframes dust-particle {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) scale(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(30px) translateY(-20px) scale(1.5);
+  }
+}
+
+.dust-particle {
+  animation: dust-particle 1.5s ease-out infinite;
+}
+
+@keyframes wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wheel-spin {
+  animation: wheel-spin 0.5s linear infinite;
+}
+
+@keyframes bounce-bag {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+.bounce-bag {
+  animation: bounce-bag 0.6s ease-in-out infinite;
+}
